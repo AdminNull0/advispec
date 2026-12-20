@@ -2,7 +2,7 @@
 
 **Discipline:** `Precision` (*Code Olympics Winter Championship 2026 — Edition 03*)  
 **Live Interactive Workbench (no account required):** https://advispec.admin-null0.workers.dev  
-**Demo Video:** https://youtu.be/5JriHJgu2Bs  
+**Demo Video:** https://youtu.be/FD3S8HzMpr4  
 **Source Repository:** https://github.com/AdminNull0/advispec  
 **License:** Apache-2.0
 
