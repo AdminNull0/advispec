@@ -1,0 +1,36 @@
+{
+  "name": "advispec",
+  "version": "1.0.0",
+  "description": "Zero-dependency, hostile-input-hardened deterministic security advisory & lifecycle precision engine (OASIS CSAF 2.0, OpenEoX 1.0, OpenVEX 0.2.0, CVSS 3.1/4.0, PURL, SemVer 2.0.0).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "advispec": "./dist/src/cli.js"
+  },
+  "exports": {
+    ".": "./dist/src/core/engine.js",
+    "./safe-json": "./dist/src/core/safe-json.js",
+    "./datetime": "./dist/src/core/datetime.js",
+    "./semver": "./dist/src/standards/semver.js",
+    "./purl": "./dist/src/standards/purl.js",
+    "./cvss": "./dist/src/standards/cvss.js",
+    "./csaf": "./dist/src/standards/csaf.js",
+    "./openeox": "./dist/src/standards/openeox.js",
+    "./openvex": "./dist/src/standards/openvex.js",
+    "./reconcile": "./dist/src/core/reconcile.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage dist/tests/*.test.js",
+    "cli": "node dist/src/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
