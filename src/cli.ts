@@ -124,6 +124,10 @@ function main(): number {
   }
 
   const cmd = argv[0]!;
+  if (cmd === '-h' || cmd === '--help') {
+    printUsage();
+    return 0;
+  }
   let parsedArgs;
   try {
     parsedArgs = parseFlags(argv.slice(1));
