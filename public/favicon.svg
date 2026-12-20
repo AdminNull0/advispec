@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="advispec-logo-title">
+  <title id="advispec-logo-title">AdviSpec</title>
+  <style>
+    .bg { fill: oklch(0.18 0.01 70); }
+    .ring { fill: none; stroke: oklch(0.96 0.006 85); stroke-width: 2; }
+    .mark { fill: oklch(0.62 0.2 28); }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: oklch(0.94 0.008 85); }
+      .ring { stroke: oklch(0.16 0.01 70); }
+      .mark { fill: oklch(0.55 0.21 28); }
+    }
+  </style>
+  <rect class="bg" x="1" y="1" width="30" height="30" rx="5"/>
+  <path class="ring" d="M16 6.5L24.5 11.4v9.2L16 25.5L7.5 20.6v-9.2z"/>
+  <path class="mark" d="M16 11.5L20 18.5h-2.5L16 15.8L14.5 18.5H12z"/>
+  <rect class="mark" x="14.5" y="19.8" width="3" height="2.2" rx="0.5"/>
+</svg>
