@@ -388,6 +388,7 @@ body {
   border-radius: var(--prim-radius-sm);
   padding-block: 16px;
   padding-inline: 18px;
+  min-inline-size: 0;
 }
 
 .fixture-strip {
@@ -567,6 +568,7 @@ body {
 
 .table-wrap {
   overflow-x: auto;
+  max-inline-size: 100%;
   border: 1px solid var(--border-subtle);
   border-radius: var(--prim-radius-xs);
   margin-block-start: 12px;

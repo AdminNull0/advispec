@@ -94,7 +94,7 @@ function renderHtml(): string {
   <title>AdviSpec — Security Advisory &amp; Lifecycle Precision Engine</title>
   <meta name="description" content="Zero-dependency, hostile-input-hardened validator and reconciler for OASIS CSAF 2.0, OpenEoX 1.0, OpenVEX 0.2.0, CVSS 3.1/4.0, PURL, and SemVer 2.0.0.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/app.css?v=3">
+  <link rel="stylesheet" href="/app.css?v=4">
 </head>
 <body>
   <div class="app-shell">
