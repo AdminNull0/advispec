@@ -88,8 +88,8 @@ export const CLIENT_JS = `
         tbody.appendChild(el('tr', null, [
           el('td', null, [el('span', { class: 'badge ' + sevClass, text: d.severity })]),
           el('td', { class: 'mono-code', text: d.code }),
-          el('td', { class: 'mono', text: loc }),
-          el('td', { text: d.message })
+          el('td', { class: 'mono cell-wrap', text: loc }),
+          el('td', { class: 'cell-wrap', text: d.message })
         ]));
       }
     }
@@ -156,16 +156,16 @@ export const CLIENT_JS = `
         tbody.appendChild(el('tr', null, [
           el('td', null, [el('span', { class: 'badge ' + (c.severity === 'error' ? 'badge-fail' : 'badge-warn'), text: c.severity })]),
           el('td', { class: 'mono-code', text: c.code }),
-          el('td', { class: 'mono', text: c.vulnerabilityId + ' · ' + c.productKey }),
-          el('td', { text: c.message })
+          el('td', { class: 'mono cell-wrap', text: c.vulnerabilityId + ' · ' + c.productKey }),
+          el('td', { class: 'cell-wrap', text: c.message })
         ]));
       }
       for (const d of diags) {
         tbody.appendChild(el('tr', null, [
           el('td', null, [el('span', { class: 'badge badge-fail', text: d.severity })]),
-          el('td', { class: 'mono', text: d.code }),
-          el('td', { class: 'mono', text: d.pointer || '/' }),
-          el('td', { text: d.message })
+          el('td', { class: 'mono-code', text: d.code }),
+          el('td', { class: 'mono cell-wrap', text: d.pointer || '/' }),
+          el('td', { class: 'cell-wrap', text: d.message })
         ]));
       }
     }

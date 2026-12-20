@@ -596,6 +596,9 @@ td {
   text-align: start;
   border-block-end: 1px solid var(--border-subtle);
   vertical-align: top;
+}
+
+.cell-wrap {
   overflow-wrap: anywhere;
 }
 
@@ -623,7 +626,7 @@ tr:last-child td {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   padding-block: 8px;
   padding-inline: 12px;
   border: 1px solid var(--border-subtle);
@@ -632,7 +635,11 @@ tr:last-child td {
   font-family: var(--font-mono);
   font-size: 12px;
   margin-block-start: 12px;
+}
+
+.cli-box code {
   overflow-wrap: anywhere;
+  min-inline-size: 0;
 }
 
 details.raw-disclosure {
