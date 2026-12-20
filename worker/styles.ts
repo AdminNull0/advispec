@@ -71,6 +71,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   scroll-padding-block-start: calc(var(--topbar-height) + 16px);
+  scroll-padding-top: calc(var(--topbar-height) + 16px);
 }
 
 /* Focus-visible strictly >=2px with >=3:1 contrast (WCAG 2.4.13) */
@@ -299,6 +300,8 @@ body {
   font: inherit;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: opacity 140ms ease, transform 140ms ease;
 }
@@ -422,7 +425,7 @@ body {
 
 .workbench-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: 16px;
   align-items: start;
 }
@@ -534,6 +537,8 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .badge-pass {
@@ -564,6 +569,18 @@ body {
   overflow-x: auto;
   border: 1px solid var(--border-subtle);
   border-radius: var(--prim-radius-xs);
+  margin-block-start: 12px;
+}
+
+.controls-row-actions {
+  margin-block-start: 12px;
+  margin-block-end: 0;
+}
+
+.mono-code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  white-space: nowrap;
 }
 
 table {

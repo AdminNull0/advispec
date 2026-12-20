@@ -73,7 +73,7 @@ export const CLIENT_JS = `
     errKpi.textContent = String(data.stats ? data.stats.errorCount : 0);
     warnKpi.textContent = String(data.stats ? data.stats.warningCount : 0);
     sizeKpi.textContent = data.stats ? (data.stats.bytes + ' B / d' + data.stats.maxDepthObserved) : '—';
-    timeKpi.textContent = data.stats ? (data.stats.durationMs.toFixed(2) + ' ms') : '—';
+    timeKpi.textContent = data.stats ? (data.stats.durationMs > 0 ? data.stats.durationMs.toFixed(2) + ' ms' : '< 1 ms') : '—';
 
     clear(tbody);
     const list = Array.isArray(data.diagnostics) ? data.diagnostics : [];
@@ -87,7 +87,7 @@ export const CLIENT_JS = `
         const loc = (d.pointer || '/') + (d.line ? (':' + d.line + ':' + (d.column || 1)) : '');
         tbody.appendChild(el('tr', null, [
           el('td', null, [el('span', { class: 'badge ' + sevClass, text: d.severity })]),
-          el('td', { class: 'mono', text: d.code }),
+          el('td', { class: 'mono-code', text: d.code }),
           el('td', { class: 'mono', text: loc }),
           el('td', { text: d.message })
         ]));
@@ -155,7 +155,7 @@ export const CLIENT_JS = `
       for (const c of conflicts) {
         tbody.appendChild(el('tr', null, [
           el('td', null, [el('span', { class: 'badge ' + (c.severity === 'error' ? 'badge-fail' : 'badge-warn'), text: c.severity })]),
-          el('td', { class: 'mono', text: c.code }),
+          el('td', { class: 'mono-code', text: c.code }),
           el('td', { class: 'mono', text: c.vulnerabilityId + ' · ' + c.productKey }),
           el('td', { text: c.message })
         ]));

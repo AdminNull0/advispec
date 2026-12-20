@@ -309,11 +309,11 @@ export function validateCsaf(doc: unknown): {
     const helper = fpn['product_identification_helper'];
     if (isRecord(helper) && helper['purl'] !== undefined) {
       if (typeof helper['purl'] !== 'string') {
-        push('error', 'CSAF_INVALID_PURL', joinPointer(ptr, 'product_identification_helper/purl'), 'Helper purl must be a string.');
+        push('error', 'CSAF_INVALID_PURL', joinPointer(joinPointer(ptr, 'product_identification_helper'), 'purl'), 'Helper purl must be a string.');
       } else {
         const parsed = parsePurl(helper['purl']);
         if (!parsed.ok) {
-          push('error', parsed.code, joinPointer(ptr, 'product_identification_helper/purl'), parsed.message);
+          push('error', parsed.code, joinPointer(joinPointer(ptr, 'product_identification_helper'), 'purl'), parsed.message);
         } else {
           purlCanonical = parsed.value.canonical;
         }
@@ -478,13 +478,13 @@ export function validateCsaf(doc: unknown): {
         if (isRecord(cvssV3) && typeof cvssV3['vectorString'] === 'string') {
           const parsed = parseCvssVector(cvssV3['vectorString']);
           if (!parsed.ok) {
-            push('error', parsed.code, joinPointer(sPtr, 'cvss_v3/vectorString'), parsed.message);
+            push('error', parsed.code, joinPointer(joinPointer(sPtr, 'cvss_v3'), 'vectorString'), parsed.message);
           } else if (parsed.value.version === '3.1') {
             if (typeof cvssV3['baseScore'] === 'number' && Math.abs(cvssV3['baseScore'] - parsed.value.baseScore) > 0.001) {
               push(
                 'error',
                 'CSAF_CVSS_SCORE_MISMATCH',
-                joinPointer(sPtr, 'cvss_v3/baseScore'),
+                joinPointer(joinPointer(sPtr, 'cvss_v3'), 'baseScore'),
                 `Declared CVSS baseScore ${cvssV3['baseScore']} disagrees with computed ${parsed.value.baseScore} from "${cvssV3['vectorString']}".`,
               );
             }
@@ -499,7 +499,7 @@ export function validateCsaf(doc: unknown): {
         if (isRecord(cvssV4) && typeof cvssV4['vectorString'] === 'string') {
           const parsed = parseCvssVector(cvssV4['vectorString']);
           if (!parsed.ok) {
-            push('error', parsed.code, joinPointer(sPtr, 'cvss_v4/vectorString'), parsed.message);
+            push('error', parsed.code, joinPointer(joinPointer(sPtr, 'cvss_v4'), 'vectorString'), parsed.message);
           }
         }
       }
@@ -535,12 +535,12 @@ export function validateCsaf(doc: unknown): {
         const list = ps[key];
         if (list === undefined) continue;
         if (!Array.isArray(list)) {
-          push('error', 'CSAF_INVALID_PRODUCT_STATUS_LIST', joinPointer(vPtr, `product_status/${key}`), `product_status.${key} must be an array.`);
+          push('error', 'CSAF_INVALID_PRODUCT_STATUS_LIST', joinPointer(joinPointer(vPtr, 'product_status'), key), `product_status.${key} must be an array.`);
           continue;
         }
         for (let pIdx = 0; pIdx < list.length; pIdx++) {
           const pid = asNonEmptyString(list[pIdx]);
-          const itemPtr = joinPointer(joinPointer(vPtr, `product_status/${key}`), pIdx);
+          const itemPtr = joinPointer(joinPointer(joinPointer(vPtr, 'product_status'), key), pIdx);
           if (!pid) {
             push('error', 'CSAF_INVALID_PRODUCT_REF', itemPtr, 'product_id reference must be a non-empty string.');
             continue;

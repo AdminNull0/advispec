@@ -75,8 +75,17 @@ async function readBoundedJson(request: Request): Promise<Record<string, unknown
   }
 }
 
+function jsonForScriptTag(value: unknown): string {
+  return JSON.stringify(value)
+    .replaceAll('<', '\\u003c')
+    .replaceAll('>', '\\u003e')
+    .replaceAll('&', '\\u0026')
+    .replaceAll('\u2028', '\\u2028')
+    .replaceAll('\u2029', '\\u2029');
+}
+
 function renderHtml(): string {
-  const safeFixtures = escapeHtml(JSON.stringify(WORKBENCH_FIXTURES));
+  const safeFixtures = jsonForScriptTag(WORKBENCH_FIXTURES);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -181,7 +190,7 @@ function renderHtml(): string {
               </div>
               <label class="field-label" for="val-input">Advisory Payload (JSON)</label>
               <textarea id="val-input" class="textarea" spellcheck="false" autocomplete="off"></textarea>
-              <div class="controls-row">
+              <div class="controls-row controls-row-actions">
                 <button type="button" id="btn-validate" class="btn btn-primary">Run Validation</button>
               </div>
             </div>
